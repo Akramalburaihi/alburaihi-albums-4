@@ -1,7 +1,7 @@
 /* albCspSticky: تثبيت شريط فلتر المصحات تحت الهيدر عند السكرول مثل akram.cz (كمبيوتر/تابلت/موبايل) + لسان إظهار/إخفاء */
 try{(function(){
 var st=document.createElement('style');st.textContent=
-'html body .csp-embed .csp-filter{position:sticky!important;top:var(--csp-top,88px);z-index:40;padding:10px 12px;margin:0 auto;max-width:1040px;border-radius:22px;transition:background .25s,box-shadow .25s,opacity .25s,transform .25s}'
+'html body .csp-embed{overflow-x:clip!important;overflow-y:visible!important}'+'html body .csp-embed .csp-filter{position:sticky!important;top:var(--csp-top,88px);z-index:40;padding:10px 12px;margin:0 auto;max-width:1040px;border-radius:22px;transition:background .25s,box-shadow .25s,opacity .25s,transform .25s}'
 +'.csp-embed .csp-filter.is-stuck{background:rgba(24,20,18,.72);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 14px 34px -22px rgba(0,0,0,.6)}'
 +'html.alb-light .csp-embed .csp-filter.is-stuck{background:rgba(250,250,249,.62);box-shadow:0 14px 34px -22px rgba(58,38,34,.35)}html.alb-light body .csp-embed .csp-filter.is-stuck button:not(.on){background:rgba(255,255,255,.82)!important}'
 +'html body.csp-hid .csp-embed .csp-filter{opacity:0;pointer-events:none;transform:translateY(-16px)}'
@@ -15,7 +15,7 @@ document.head.appendChild(st);
 var sm=window.matchMedia('(max-width:600px),(max-height:500px) and (orientation:landscape)');
 function navH(){var hs=document.querySelectorAll('header'),m=0;for(var i=0;i<hs.length;i++){var h=hs[i],cs=getComputedStyle(h);if(cs.position!=='fixed'&&cs.position!=='sticky')continue;if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<0.1)continue;var r=h.getBoundingClientRect();if(r.top>1||r.bottom<=0)continue;var xs=[innerWidth*0.5,innerWidth*0.15],y,k,mm=r.bottom;for(y=Math.round(r.bottom);y<Math.min(r.bottom+80,320);y+=4){var hit=false;for(k=0;k<xs.length&&!hit;k++){var el=document.elementFromPoint(xs[k],y);if(el&&h.contains(el))hit=true}if(hit)mm=y+4;else break}if(mm>m)m=mm}return Math.round(m)}
 function init(){var f=document.querySelector('.csp-embed .csp-filter');if(!f||f.__albcsp)return;f.__albcsp=1;
- var s=document.createElement('div');s.style.cssText='height:1px;margin-top:-1px;pointer-events:none';f.parentNode.insertBefore(s,f);
+ var hd=f.closest('.csp-head');if(hd&&hd.parentNode)hd.parentNode.insertBefore(f,hd.nextSibling);var s=document.createElement('div');s.style.cssText='height:1px;margin-top:-1px;pointer-events:none';f.parentNode.insertBefore(s,f);
  var fab=document.createElement('button');fab.type='button';fab.className='csp-fab';fab.setAttribute('aria-label','إظهار / إخفاء التصنيفات');
  fab.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';document.body.appendChild(fab);
  var hid=false,manual=false,auto=false,wasStuck=false,autoDone=false;try{autoDone=sessionStorage.getItem('alb-csp-auto')==='1'}catch(e){}
