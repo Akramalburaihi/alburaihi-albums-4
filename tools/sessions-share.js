@@ -29,7 +29,7 @@ function fixBg(){try{var c=[sec,r,r.firstElementChild];for(var i=0;i<c.length;i+
 var x=document.createElement('button');x.type='button';x.className='alb-ss-x';x.setAttribute('aria-label','إغلاق');x.innerHTML='×';x.addEventListener('click',function(e){e.preventDefault();closePage()});document.body.appendChild(x);
 window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},300);
 try{history.pushState({albss:1},'',location.href)}catch(e){}window.addEventListener('popstate',function(){if(overlayOpen()){try{history.pushState({albss:1},'',location.href)}catch(e){}return}closePage()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlayOpen())closePage()});
+window.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlayOpen())closePage()},true);
 setInterval(function(){var b=document.querySelector('.alb-ss-x');if(b)b.style.display=overlayOpen()?'none':''},300)}
 var n=0;(function go(){var r=root();if(!r){if(++n<40)setTimeout(go,250);return}if(only)setupOnly(r);else addBtn(r)})();
 })();}catch(e){console.error("[alb] albSessShare",e)}
