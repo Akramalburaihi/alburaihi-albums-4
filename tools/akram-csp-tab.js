@@ -7,7 +7,6 @@ function go(){var f=document.querySelector('.csp-embed .csp-filter'),fab=documen
   if(on){if(fab.parentNode!==f)f.appendChild(fab);f.classList.add('alb-tab');var r=parseFloat(getComputedStyle(f).borderTopLeftRadius)||0;f.style.clipPath='path("'+path(f.offsetWidth,f.offsetHeight,r,document.documentElement.dir==='ltr')+'")'}
   else{if(fab.parentNode!==document.body)document.body.appendChild(fab);f.classList.remove('alb-tab');f.style.clipPath=''}}
  window.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});window.addEventListener('resize',upd);
- new MutationObserver(upd).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(upd).observe(f,{attributes:true,attributeFilter:['class']});
- fab.addEventListener('click',function(){setTimeout(upd,30);setTimeout(upd,300)});setInterval(upd,500);upd()}
+ fab.addEventListener('click',function(){setTimeout(upd,30);setTimeout(upd,300)});setInterval(upd,300);upd()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
